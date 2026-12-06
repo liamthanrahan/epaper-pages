@@ -71,7 +71,9 @@ The page also takes `?day=N` and `?date=YYYY-MM-DD` for checking a particular da
 
 ## The device
 
-In Seeedash, add an **HTML** widget, set its URL to `https://<user>.github.io/<repo>/alchemy/#key=<ALCHEMY_KEY>`, choose **4-Level Grayscale**, and apply it to the device. One refresh a day is enough for this page (the entry changes at midnight), though refreshing more often does no harm.
+In Seeedash, add an **HTML** widget, set its URL to `https://<user>.github.io/<repo>/alchemy/#key=<ALCHEMY_KEY>`, choose **4-Level Grayscale**, and apply it to the device. The top-right corner of the page is left empty for Seeedash's **battery** widget: place it at about x 718, y 12, in a 64 × 30 px space. If your widget is a different size, change `--battery-w` and `--battery-h` at the top of `pages/alchemy/style.css`; the date moves over to make room. `npm run preview` outlines the space (as does opening the page with `?guide`), and prints where it is.
+
+One refresh a day is enough for this page (the entry changes at midnight), though refreshing more often does no harm.
 
 ## Adding a page
 

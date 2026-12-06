@@ -53,7 +53,32 @@ body { position: relative; }
   font-size: 34px;
   line-height: 1;
 }
+/* An empty space in the top-right corner for the battery widget, which Seeedash draws on top of
+   the page. Change its size here to match the widget; everything else makes room. Open the page
+   with ?guide to see it outlined (npm run preview does). */
+:root {
+  --battery-w: 64px;
+  --battery-h: 30px;
+}
+.battery-slot {
+  flex: none;
+  width: var(--battery-w);
+  height: var(--battery-h);
+  margin-left: 14px;
+  align-self: center;
+}
+.guide .battery-slot {
+  outline: 1.5px dashed var(--dark);
+  display: grid;
+  place-items: center;
+  font: 9px/1 'Headline', Georgia, serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+.guide .battery-slot::after { content: 'Battery'; }
 .dateline {
+  margin-left: auto;
   font-family: 'Headline';
   font-size: 12px;
   letter-spacing: .1em;
@@ -180,7 +205,7 @@ body { position: relative; }
   max-height: 92px; /* four lines */
   overflow: hidden;
 }
-#related li { display: inline; white-space: nowrap; font-variant: small-caps; letter-spacing: .02em; }
+#related li { display: inline; font-variant: small-caps; letter-spacing: .02em; }
 #related li + li::before { content: ' · '; font-variant: normal; }
 
 .no-quote .quote-box { display: none; }

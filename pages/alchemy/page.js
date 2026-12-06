@@ -10,6 +10,8 @@
   const params = new URLSearchParams(location.search);
   const hash = new URLSearchParams(location.hash.slice(1));
   const $ = (id) => document.getElementById(id);
+  // ?guide outlines the space kept for the battery widget, to line it up in Seeedash.
+  if (params.has('guide')) root.classList.add('guide');
 
   // Today's date where the reader is, as YYYY-MM-DD, whatever zone the renderer runs in.
   function today() {
@@ -52,7 +54,8 @@
     $('tomorrow').textContent = next.h;
 
     const ul = $('related');
-    ul.replaceChildren(...d.r.map((h) => Object.assign(document.createElement('li'), { textContent: h })));
+    // Non-breaking spaces keep each name on one line; lines break between names.
+    ul.replaceChildren(...d.r.map((h) => Object.assign(document.createElement('li'), { textContent: h.replace(/ /g, ' ') })));
     // Keep to whole names: drop the ones past the box's last line.
     while (ul.children.length > 1 && ul.scrollHeight > ul.clientHeight + 1) ul.lastChild.remove();
     $('quote-text').textContent = d.q ? d.q.t : '';

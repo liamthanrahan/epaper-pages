@@ -48,14 +48,21 @@ async function main() {
       const page = await browser.newPage();
       await page.setViewport({ width: 800, height: 480, deviceScaleFactor: 1 });
       page.on('pageerror', (e) => console.error(name, e.message));
-      await page.goto(`${base}${query}#key=${ALCHEMY_KEY}`, { waitUntil: 'load' });
+      // ?guide outlines the space kept for the battery widget.
+      await page.goto(`${base}${query ? `${query}&` : '?'}guide#key=${ALCHEMY_KEY}`, { waitUntil: 'load' });
       await page.waitForFunction(() => document.documentElement.dataset.ready, { timeout: 20000 });
       const info = await page.evaluate(() => ({
         ready: document.documentElement.dataset.ready,
         headword: document.getElementById('headword-text').textContent,
         body: document.getElementById('body').style.fontSize,
         trimmed: Boolean(document.querySelector('#body .more')),
+        slot: (({ x, y, width, height }) => ({ x, y, width, height }))(document.getElementById('battery-slot').getBoundingClientRect()),
       }));
+      if (!shots.slotShown) {
+        const s = info.slot;
+        console.log(`Battery space: x ${Math.round(s.x)}, y ${Math.round(s.y)}, ${Math.round(s.width)} × ${Math.round(s.height)} px`);
+        shots.slotShown = true;
+      }
       const file = path.join(PREVIEWS, `${name}.png`);
       await writeFile(file, await toEpaper(await page.screenshot({ type: 'png' })));
       console.log(`${path.relative(process.cwd(), file)}  ${info.ready === 'true' ? `${info.headword} (${info.body}${info.trimmed ? ', trimmed' : ''})` : 'ERROR'}`);
