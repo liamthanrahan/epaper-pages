@@ -57,8 +57,8 @@ body { position: relative; }
    the page. Change its size here to match the widget; everything else makes room. Open the page
    with ?guide to see it outlined (npm run preview does). */
 :root {
-  --battery-w: 64px;
-  --battery-h: 30px;
+  --battery-w: 36px;
+  --battery-h: 18px;
 }
 .battery-slot {
   flex: none;
@@ -71,12 +71,12 @@ body { position: relative; }
   outline: 1.5px dashed var(--dark);
   display: grid;
   place-items: center;
-  font: 9px/1 'Headline', Georgia, serif;
+  font: 8px/1 'Headline', Georgia, serif;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--dark);
 }
-.guide .battery-slot::after { content: 'Battery'; }
+.guide .battery-slot::after { content: 'Bat'; }
 .dateline {
   margin-left: auto;
   font-family: 'Headline';
