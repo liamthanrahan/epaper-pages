@@ -1,0 +1,6 @@
+node_modules/
+out/
+# Plain text pulled from the book: never commit it. Only the sealed copy goes in the repo.
+private/
+.env
+previews/

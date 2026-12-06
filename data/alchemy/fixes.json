@@ -1,0 +1,91 @@
+{
+  "_about": "Corrections to the OCR, applied by npm run extract. Keys are headwords as the OCR read them (after its own cleanup). rename: the right headword, or {headword, text} to replace the entry's text too. drop: captions and figure text read as entries. mergeIntoPrevious: text that continues the entry before it. joinWithNext: headwords that run onto a second line. textFixes: [find, replace] pairs applied to every entry's text.",
+  "rename": {
+    "aqua ar dens": "aqua ardens",
+    "aqua di vina": "aqua divina",
+    "At al anta": "Atalanta",
+    "balm, balsam, bal some": "balm, balsam, balsome",
+    "balneummariae": "balneum mariae",
+    "black sh irt": "black shirt",
+    "blood ofthe green lion": "blood of the green lion",
+    "b olt’s-head, bolt-head": "bolt’s-head, bolt-head",
+    "cervus fiigitivus": "cervus fugitivus",
+    "cim en tat ion": "cimentation",
+    "coho bat ion": "cohobation",
+    "col um ba": "columba",
+    "com": "corn",
+    "Cor a scene dog and Armenian bitch": "Corascene dog and Armenian bitch",
+    "esg": "egg",
+    "fiood": "flood",
+    "finilt": "fruit",
+    "hart seecervusfiigitivus": {
+      "headword": "hart",
+      "text": "see cervus fugitivus."
+    },
+    "hum ours": "humours",
+    "I car us": "Icarus",
+    "kem ia": "kemia",
+    "lac virgin is": "lac virginis",
+    "ludus puer or um": "ludus puerorum",
+    "luna ria": "lunaria",
+    "massa conf us a": "massa confusa",
+    "nature and an": "nature and art",
+    "red within thew hite": "red within the white",
+    "rex ma rin us": "rex marinus",
+    "rotation ofthe elements": "rotation of the elements",
+    "sal ammoniac armoniac)": "sal ammoniac",
+    "Solo mon": "Solomon",
+    "son of thephilosophers": "son of the philosophers",
+    "spume ofthe moon": "spume of the moon",
+    "tabula smaragd in a": "tabula smaragdina",
+    "Tartar us": "Tartarus",
+    "terra alba folia ta": "terra alba foliata",
+    "Tyrian purple": {
+      "headword": "Tyrian purple",
+      "text": "see dye, rubedo."
+    },
+    "Whitewater": "white water",
+    "cervusfiigitivus": "cervus fugitivus"
+  },
+  "drop": [
+    "Cock and hen",
+    "diadem seeking",
+    "Incest: th eking craw lingunderh is"
+  ],
+  "mergeIntoPrevious": [
+    "",
+    "m other’sskirt"
+  ],
+  "joinWithNext": [
+    "generation, generation of",
+    "Moor, Moorish king, Moorish",
+    "Cor a scene dog and",
+    "sal ammoniac"
+  ],
+  "textFixes": [
+    [
+      "(orsal usually",
+      "(or sal armoniac) usually"
+    ],
+    [
+      "Po es is Re di viva",
+      "Poesis Rediviva"
+    ],
+    [
+      "AI che my",
+      "Alchemy"
+    ],
+    [
+      "Act aeon",
+      "Actaeon"
+    ],
+    [
+      "dye,nibedo",
+      "dye, rubedo"
+    ],
+    [
+      "dye, nibedo",
+      "dye, rubedo"
+    ]
+  ]
+}

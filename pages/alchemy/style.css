@@ -1,0 +1,238 @@
+/* Lexicon Alchymicum: one entry a day from Abraham's Dictionary of Alchemical Imagery, for an
+   800 × 480 four-grey ePaper panel. Stick to the four panel shades below; anything else is
+   rounded to the nearest one. The build copies the fonts next to this file. */
+
+@font-face { font-family: 'Blackletter'; src: url('../../node_modules/@fontsource/unifrakturmaguntia/files/unifrakturmaguntia-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Headline'; font-weight: 400; src: url('../../node_modules/@fontsource/old-standard-tt/files/old-standard-tt-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Headline'; font-weight: 400; font-style: italic; src: url('../../node_modules/@fontsource/old-standard-tt/files/old-standard-tt-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Headline'; font-weight: 700; src: url('../../node_modules/@fontsource/old-standard-tt/files/old-standard-tt-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Body'; font-weight: 400; src: url('../../node_modules/@fontsource/libre-caslon-text/files/libre-caslon-text-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Body'; font-weight: 400; font-style: italic; src: url('../../node_modules/@fontsource/libre-caslon-text/files/libre-caslon-text-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Body'; font-weight: 700; src: url('../../node_modules/@fontsource/libre-caslon-text/files/libre-caslon-text-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Body'; font-weight: 400; src: url('../../node_modules/@fontsource/libre-caslon-text/files/libre-caslon-text-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-024F; }
+
+:root {
+  --ink: #000;
+  --dark: #555;
+  --light: #aaa;
+  --paper: #fff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 800px; height: 480px; overflow: hidden; background: var(--paper); color: var(--ink); }
+body { position: relative; }
+
+/* In a browser window bigger than the panel, show the page centred on grey. The device's
+   renderer draws it at exactly 800 × 480, so this never applies there. */
+@media (min-width: 801px), (min-height: 481px) {
+  html { width: auto; height: auto; min-height: 100vh; overflow: auto; background: #ddd; display: grid; place-items: center; }
+  body { box-shadow: 0 4px 24px #0003; }
+}
+
+.page {
+  width: 800px;
+  height: 480px;
+  padding: 10px 18px 7px;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Body', Georgia, serif;
+}
+
+/* ---------- Masthead ---------- */
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 4px double var(--ink);
+  padding-bottom: 3px;
+}
+.masthead h1 {
+  font-family: 'Blackletter', serif;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1;
+}
+.dateline {
+  font-family: 'Headline';
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  display: flex;
+  gap: 14px;
+}
+
+/* ---------- Columns ---------- */
+.columns {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 236px;
+  margin-top: 8px;
+}
+
+/* ---------- The entry ---------- */
+.entry {
+  padding-right: 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#headword {
+  font-family: 'Headline';
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.02;
+  height: 52px;
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+  align-items: flex-end;
+}
+.trail {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  margin-top: 4px;
+  padding: 2px 0 1px;
+  font-family: 'Headline';
+  font-size: 13px;
+  font-style: italic;
+}
+#page-ref { font-style: normal; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.34;
+  text-align: justify;
+  hyphens: auto;
+}
+.body p + p { text-indent: 1.4em; }
+/* The book's cross-references (its asterisks), set in small capitals */
+.body .xref { font-variant: small-caps; letter-spacing: .02em; }
+.body .more { white-space: nowrap; }
+/* Drop cap on the first letter of the entry */
+.body p:first-child::first-letter {
+  float: left;
+  font-family: 'Headline';
+  font-weight: 700;
+  font-size: 2.9em;
+  line-height: .84;
+  text-transform: uppercase;
+  padding: .05em .08em 0 0;
+}
+
+/* ---------- Side column ---------- */
+.side {
+  border-left: 1.5px solid var(--ink);
+  padding-left: 14px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.kicker {
+  font-family: 'Headline';
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 2px;
+  margin-bottom: 6px;
+}
+.quote-box {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+#quote {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.3;
+}
+#quote-text::before { content: '‘'; }
+#quote-text::after { content: '’'; }
+#quote-text:empty::before, #quote-text:empty::after { content: none; }
+.by {
+  margin-top: 5px;
+  font-family: 'Headline';
+  font-size: 12.5px;
+  line-height: 1.25;
+  text-align: right;
+}
+.by:not(:empty)::before { content: '— '; }
+
+.related { margin-top: 10px; }
+#related {
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.32;
+  max-height: 92px; /* four lines */
+  overflow: hidden;
+}
+#related li { display: inline; white-space: nowrap; font-variant: small-caps; letter-spacing: .02em; }
+#related li + li::before { content: ' · '; font-variant: normal; }
+
+.no-quote .quote-box { display: none; }
+.no-quote .related { margin-top: 0; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.no-quote #related { flex: 1; max-height: none; font-size: 15px; line-height: 1.45; }
+
+.tomorrow {
+  margin-top: 8px;
+  border-top: 1px solid var(--ink);
+  padding-top: 3px;
+  font-family: 'Headline';
+  font-size: 14px;
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tomorrow .k { font-style: normal; font-weight: 700; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+
+/* ---------- Footer ---------- */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1.5px solid var(--ink);
+  margin-top: 6px;
+  padding-top: 3px;
+  font-family: 'Headline';
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+
+/* ---------- Loading and error notice ---------- */
+/* Until page.js has drawn the day's entry, hide the parts that change and show the notice
+   over the page's fixed frame. If it can't (no key, wrong key), the notice stays and says why. */
+html:not(.rendered) .entry, html:not(.rendered) .side > *, html:not(.rendered) #day-no { visibility: hidden; }
+.notice {
+  position: absolute;
+  left: 50%;
+  top: 262px;
+  transform: translate(-50%, -50%);
+  max-width: 600px;
+  text-align: center;
+  background: var(--paper);
+  padding: 14px 24px;
+}
+.notice-ink {
+  font: 700 34px/1.1 'Headline', Georgia, serif;
+  letter-spacing: .06em;
+}
+.notice-sub {
+  margin-top: 10px;
+  font: italic 18px/1.35 'Body', Georgia, serif;
+}
+.notice-sub:empty { display: none; }
+html.rendered .notice { display: none; }

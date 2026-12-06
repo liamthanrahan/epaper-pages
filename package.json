@@ -1,0 +1,29 @@
+{
+  "name": "epaper-pages",
+  "version": "1.0.0",
+  "description": "Pages for an 800x480 4-grey ePaper display, drawn fresh at every refresh.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource/libre-caslon-text": "^5.3.0",
+    "@fontsource/old-standard-tt": "^5.3.0",
+    "@fontsource/unifrakturmaguntia": "^5.3.0"
+  },
+  "devDependencies": {
+    "an-array-of-english-words": "^2.0.0",
+    "pdfjs-dist": "^6.5.438",
+    "puppeteer-core": "^26.0.0",
+    "sharp": "^0.35.6"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "serve": "node src/serve.mjs",
+    "preview": "node src/preview.mjs",
+    "extract": "node src/alchemy/extract.mjs",
+    "seal": "node src/alchemy/seal.mjs",
+    "check": "node src/check-locked.mjs"
+  }
+}

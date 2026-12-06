@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-tz="{{timezone}}" data-first-day="{{firstDay}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <h1>{{title}}</h1>
+      <div class="dateline"><span id="date"></span></div>
+    </header>
+
+    <div class="columns">
+      <!-- The entry. Everything that changes day to day starts empty; page.js fills it in. -->
+      <article class="entry">
+        <div class="head-row">
+          <h2 id="headword" class="fit"><span id="headword-text"></span></h2>
+        </div>
+        <div class="trail"><span id="trail"></span><span id="page-ref"></span></div>
+        <div class="body" id="body"></div>
+      </article>
+
+      <aside class="side">
+        <section class="quote-box">
+          <div class="kicker">From the Adepts</div>
+          <blockquote id="quote"><p id="quote-text"></p></blockquote>
+          <div class="by" id="quote-by"></div>
+        </section>
+        <section class="related">
+          <div class="kicker">Cross-references</div>
+          <ul id="related"></ul>
+        </section>
+        <div class="tomorrow"><span class="k">Tomorrow</span> <span id="tomorrow"></span></div>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <span>Lyndy Abraham, <i>A Dictionary of Alchemical Imagery</i> (Cambridge, 1998)</span>
+      <span id="day-no"></span>
+    </footer>
+  </main>
+
+  <!-- Shown while the page loads, and in place of the entry if it can't be read -->
+  <div class="notice" id="notice" aria-live="polite">
+    <div class="notice-ink" id="notice-title">In the alembic</div>
+    <div class="notice-sub" id="notice-sub"></div>
+  </div>
+</body>
+</html>
